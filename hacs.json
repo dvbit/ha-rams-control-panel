@@ -1,0 +1,8 @@
+{
+  "name": "Dieter Rams Control Panel",
+  "render_readme": true,
+  "content_in_root": false,
+  "filename": "rams-cards.js",
+  "country": ["it", "en"],
+  "homeassistant": "2024.1.0"
+}

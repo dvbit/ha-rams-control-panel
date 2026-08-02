@@ -1,0 +1,74 @@
+# Dieter Rams Control Panel — example composition
+#
+# Every card below is fully independent (type: custom:rams-*-card, from
+# rams-cards.js — zero dependencies, no button-card/card-mod needed).
+# This file just shows one possible layout using native Lovelace
+# "grid"/"horizontal-stack" cards as containers; feel free to delete,
+# reorder, or drop any single rams-*-card into any other dashboard/view —
+# that's the point of building them dependency-free and standalone.
+#
+# HA YAML-mode dashboard docs: https://www.home-assistant.io/dashboards/dashboards-yaml/
+# Native card docs: https://www.home-assistant.io/dashboards/grid/ ,
+#                    https://www.home-assistant.io/dashboards/stack/
+
+title: Rams Control Panel
+
+views:
+  - title: Control Panel
+    path: rams-control-panel
+    cards:
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          # --- row 1 left: 4-button preset array (input_select.rams_programma) ---
+          - type: horizontal-stack
+            cards:
+              - type: custom:rams-select-button-card
+                entity: input_select.rams_programma
+                option: "P1"
+              - type: custom:rams-select-button-card
+                entity: input_select.rams_programma
+                option: "P2"
+              - type: custom:rams-select-button-card
+                entity: input_select.rams_programma
+                option: "P3"
+              - type: custom:rams-select-button-card
+                entity: input_select.rams_programma
+                option: "P4"
+
+          # --- row 1 right: rotary knob (input_number.rams_livello) ---
+          - type: custom:rams-knob-card
+            entity: input_number.rams_livello
+
+          # --- row 2 left: 3 round indicator lights ---
+          - type: horizontal-stack
+            cards:
+              - type: custom:rams-indicator-card
+                entity: input_boolean.rams_stato
+              - type: custom:rams-indicator-card
+                entity: input_boolean.rams_ausiliario_1
+              - type: custom:rams-indicator-card
+                entity: input_boolean.rams_ausiliario_2
+
+          # --- row 2 right: UV / 0 / IR rotary selector ---
+          - type: custom:rams-rotary-select-card
+            entity: input_select.rams_modalita
+
+          # --- row 3 left: 2 slide switches + 2 red action buttons ---
+          - type: horizontal-stack
+            cards:
+              - type: custom:rams-slide-switch-card
+                entity: input_boolean.rams_switch_1
+              - type: custom:rams-slide-switch-card
+                entity: input_boolean.rams_switch_2
+              - type: custom:rams-action-button-card
+                entity: script.rams_azione_1
+                shape: round
+              - type: custom:rams-action-button-card
+                entity: script.rams_azione_2
+                shape: rect
+
+          # --- row 3 right: 45/33/16 speed lever ---
+          - type: custom:rams-lever-select-card
+            entity: input_select.rams_velocita

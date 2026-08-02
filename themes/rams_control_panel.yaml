@@ -1,0 +1,91 @@
+# Dieter Rams Control Panel — Home Assistant theme
+# Palette and proportions follow Rams' "as little design as possible":
+# warm off-white casing, charcoal graphite text, single olive-green "on" accent,
+# single red accent reserved for primary/destructive actions, no decorative gradients.
+# HA theme variable reference: https://www.home-assistant.io/integrations/frontend/#themes
+
+rams_control_panel:
+  # ---------------------------------------------------------------
+  # Palette (kept as reusable variables via YAML anchors)
+  # ---------------------------------------------------------------
+  modes:
+    light:
+      primary-color: "#5C6E52"              # Braun-style muted olive green
+      accent-color: "#C6472C"                # Braun red/orange accent
+      dark-primary-color: "#3F4A38"
+      light-primary-color: "#8FA07F"
+
+      primary-background-color: "#ECE9E2"    # warm off-white casing
+      secondary-background-color: "#DEDAD0"
+      card-background-color: "#F5F3ED"
+
+      primary-text-color: "#2B2B28"          # charcoal graphite
+      secondary-text-color: "#6B6A62"
+      disabled-text-color: "#A6A49A"
+      divider-color: "#D4D0C4"
+
+      app-header-background-color: "#ECE9E2"
+      app-header-text-color: "#2B2B28"
+      sidebar-background-color: "#F5F3ED"
+      sidebar-icon-color: "#6B6A62"
+      sidebar-selected-icon-color: "#5C6E52"
+      sidebar-selected-text-color: "#2B2B28"
+
+      switch-checked-color: "#5C6E52"
+      switch-unchecked-color: "#A6A49A"
+      slider-color: "#5C6E52"
+      label-badge-red: "#C6472C"
+      label-badge-green: "#5C6E52"
+      state-icon-color: "#6B6A62"
+      state-icon-active-color: "#C6472C"
+
+      ha-card-background: "#F5F3ED"
+      ha-card-border-radius: "10px"
+      ha-card-border-width: "1px"
+      ha-card-box-shadow: "0 1px 3px rgba(43, 43, 40, 0.18)"
+
+    dark:
+      primary-color: "#8FA07F"
+      accent-color: "#E0673F"
+
+      primary-background-color: "#232320"    # Braun-black casing
+      secondary-background-color: "#2E2E2A"
+      card-background-color: "#2A2A26"
+
+      primary-text-color: "#ECE9E2"
+      secondary-text-color: "#A6A49A"
+      disabled-text-color: "#6B6A62"
+      divider-color: "#3A3A34"
+
+      app-header-background-color: "#232320"
+      app-header-text-color: "#ECE9E2"
+      sidebar-background-color: "#2A2A26"
+      sidebar-icon-color: "#A6A49A"
+      sidebar-selected-icon-color: "#8FA07F"
+      sidebar-selected-text-color: "#ECE9E2"
+
+      switch-checked-color: "#8FA07F"
+      switch-unchecked-color: "#4A4A44"
+      slider-color: "#8FA07F"
+      label-badge-red: "#E0673F"
+      label-badge-green: "#8FA07F"
+      state-icon-color: "#A6A49A"
+      state-icon-active-color: "#E0673F"
+
+      ha-card-background: "#2A2A26"
+      ha-card-border-radius: "10px"
+      ha-card-border-width: "1px"
+      ha-card-box-shadow: "0 1px 4px rgba(0, 0, 0, 0.45)"
+
+  # ---------------------------------------------------------------
+  # Legacy top-level fallback (frontends before "modes" support,
+  # HA docs: /docs/frontend/themes/#modes) — mirrors the light mode.
+  # ---------------------------------------------------------------
+  primary-color: "#5C6E52"
+  accent-color: "#C6472C"
+  primary-background-color: "#ECE9E2"
+  card-background-color: "#F5F3ED"
+  primary-text-color: "#2B2B28"
+  secondary-text-color: "#6B6A62"
+  ha-card-border-radius: "10px"
+  ha-card-box-shadow: "0 1px 3px rgba(43, 43, 40, 0.18)"

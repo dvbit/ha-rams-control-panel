@@ -1,0 +1,85 @@
+# Dieter Rams Control Panel — placeholder entities
+# HA Packages docs: https://www.home-assistant.io/docs/configuration/packages/
+#
+# These are demo stand-ins so the dashboard works immediately after install.
+# Rebind each card in dashboards/rams_control_panel.yaml to your real
+# light./switch./media_player./climate. entities whenever you're ready —
+# see the mapping table in README.md.
+
+input_select:
+  # Top-left 4-button array (single choice among 4 presets)
+  rams_programma:
+    name: Programma
+    options:
+      - "P1"
+      - "P2"
+      - "P3"
+      - "P4"
+    initial: "P2"
+    icon: mdi:television-classic
+
+  # Middle-right UV / 0 / IR rotary selector
+  rams_modalita:
+    name: Modalità
+    options:
+      - "UV"
+      - "0"
+      - "IR"
+    initial: "0"
+    icon: mdi:rotate-right
+
+  # Bottom lever, turntable-style 3-speed selector (16 / 33 / 45)
+  rams_velocita:
+    name: Velocità
+    options:
+      - "16"
+      - "33"
+      - "45"
+    initial: "33"
+    icon: mdi:speedometer
+
+# Top-right rotary knob (continuous level, HA docs: /docs/configuration/templating/#input_number)
+input_number:
+  rams_livello:
+    name: Livello
+    min: 0
+    max: 100
+    step: 1
+    initial: 40
+    icon: mdi:tune
+
+# 3 round indicator lights + 2 slide toggles (0/1)
+input_boolean:
+  rams_stato:
+    name: Stato
+    icon: mdi:power
+  rams_ausiliario_1:
+    name: Ausiliario 1
+    icon: mdi:circle-outline
+  rams_ausiliario_2:
+    name: Ausiliario 2
+    icon: mdi:circle-outline
+  rams_switch_1:
+    name: Switch 1
+    icon: mdi:toggle-switch-outline
+  rams_switch_2:
+    name: Switch 2
+    icon: mdi:toggle-switch-outline
+
+# Red round + red rectangular momentary action buttons
+# HA docs: https://www.home-assistant.io/docs/scripts/
+script:
+  rams_azione_1:
+    alias: Rams Azione 1
+    icon: mdi:record-circle
+    sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.rams_stato
+  rams_azione_2:
+    alias: Rams Azione 2
+    icon: mdi:stop
+    sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.rams_stato
