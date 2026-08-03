@@ -14,46 +14,43 @@ Ogni card è un Web Component autonomo e indipendente — nessun
 singolarmente ognuna in qualsiasi dashboard/vista esistente e comporre il
 layout che preferisci.
 
-⚠️ **Leggi tutta la sezione "Installazione" prima di iniziare.** HACS può
-installare automaticamente sia il *tema* che le *card*, ma sono due
-**categorie separate** (Theme vs. Plugin) — lo stesso repository va
-aggiunto due volte in HACS per ottenere entrambi. Non può installare una
-*dashboard*; quel passaggio resta sempre manuale.
+⚠️ **Questo repository contiene solo le card.** Il tema vive in un
+repository **separato**, [`ha-rams-control-panel-theme`](https://github.com/dvbit/ha-rams-control-panel-theme)
+— HACS non permette di aggiungere lo stesso URL due volte con categorie
+diverse, quindi un unico repo combinato non può servire entrambe.
+Non può installare una *dashboard*; quel passaggio resta sempre manuale.
 
 ## Requisiti
 
 - Home Assistant **2024.1.0** o superiore (`hacs.json` → `homeassistant`).
 - [HACS](https://hacs.xyz/), opzionale ma consigliato, per installare e
-  aggiornare automaticamente tema e card.
+  aggiornare automaticamente le card.
 - **Nessun'altra dipendenza frontend.** `rams-cards.js` è puro Custom
   Elements v1 + Shadow DOM — vedi
   <https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card/>.
 
 ## Installazione
 
-### 1. Card (`rams-cards.js`) — via repository custom HACS, categoria Plugin
+### 1. Card (`rams-cards.js`) — via repository custom HACS
 
-⚠️ I repository custom di HACS si aggiungono per **root del repository
-GitHub**, non per sottocartella. Se questa cartella `rams_control_panel/`
-vive dentro un repository di configurazione più grande (come in questo
-caso), pubblica prima il contenuto di questa cartella come root di un
-repository GitHub dedicato, poi in HACS: *Frontend* → ⋮ → *Repository
-personalizzati* → aggiungi quell'URL, categoria **Plugin** → Installa.
-Questo registra automaticamente `rams-cards.js` come risorsa Lovelace.
+In HACS: ⋮ → **Repository personalizzati** → aggiungi l'URL di questo
+repository. Come categoria, scegli quella che compare nella tua versione
+di HACS (il nome è cambiato tra le versioni, indicano la stessa cosa):
+**Dashboard**, **Plugin** o **Frontend** — *non* "Integration" (che si
+aspetta una cartella `custom_components/` e fallisce con "Repository
+structure... is not compliant"). Questo registra automaticamente
+`rams-cards.js` come risorsa Lovelace.
 
 Se preferisci saltare HACS, registrala a mano — stesso risultato:
 **Impostazioni → Dashboard → ⋮ → Risorse → Aggiungi risorsa**, URL verso
 dove hai copiato `rams-cards.js` (es. `/local/rams-cards.js` se messo in
 `config/www/`), tipo **Modulo JavaScript**.
 
-### 2. Tema — via repository custom HACS, categoria Theme
+### 2. Tema — repository separato
 
-Aggiungi di nuovo lo **stesso** URL del repository in HACS, questa volta
-con categoria **Theme** → Installa. Questo copia
-`themes/rams_control_panel.yaml` in `config/themes/`. (Oppure copia il
-file a mano — stesso risultato, un solo file.)
-
-In entrambi i casi, completa impostando in `configuration.yaml`:
+Installa [`ha-rams-control-panel-theme`](https://github.com/dvbit/ha-rams-control-panel-theme)
+seguendo il suo README (categoria HACS **Theme**, oppure copia manuale —
+è un solo file). Una volta installato, imposta in `configuration.yaml`:
 
 ```yaml
 frontend:
@@ -162,3 +159,11 @@ dipendenze):
 
 > io voglio delle custom cards prive di dipendenze da usare singolarmente
 > per comporre dashboard in modo flessibile
+
+> puoi pubblicarlo in formato hacs sul mio github?
+
+> separalo anche e caricalo in github
+
+(Quest'ultimo messaggio ha portato a separare il tema nel proprio
+repository, dopo aver scoperto che HACS rifiuta di aggiungere lo stesso
+URL due volte con categorie diverse.)
