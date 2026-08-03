@@ -114,19 +114,154 @@ services (`homeassistant.toggle`, `input_select.select_option/select_next`,
 The knob supports **drag-to-rotate** (pointer events) and **arrow-key**
 stepping when focused; every card is keyboard-operable (Enter/Space).
 
-## Usage example
+## Examples
 
-Rebind the knob to a real dimmer's brightness — no template editing
-required, just point it at the entity and tell it which attribute to read:
+Every card works with just `entity:` — "Basic" below is the minimum that
+runs. "Full" exercises every optional key from the reference table above,
+including overriding the default service call.
+
+### `rams-select-button-card`
+
+Basic — one button in a 4-button preset array:
+
+```yaml
+- type: custom:rams-select-button-card
+  entity: input_select.rams_programma
+  option: "P1"
+```
+
+Full — repurposed to pick a media player source, comparing against a
+different state string than the button's own label, calling a non-default
+service:
+
+```yaml
+- type: custom:rams-select-button-card
+  entity: media_player.soggiorno
+  option: "Chromecast"
+  active_state: "casting"
+  service: media_player.select_source
+  service_data:
+    source: "Chromecast"
+```
+
+### `rams-knob-card`
+
+Basic — drives an `input_number` directly (auto-detects its `min`/`max`):
 
 ```yaml
 - type: custom:rams-knob-card
-  entity: light.soggiorno
-  attribute: brightness   # reads 0–255, displays/drives as 0–100%
+  entity: input_number.rams_livello
 ```
 
-Compose four preset buttons for a media player's sound mode, anywhere in
-any dashboard:
+Full — drives a climate target temperature, with every range/step/service
+key set explicitly:
+
+```yaml
+- type: custom:rams-knob-card
+  entity: climate.soggiorno
+  attribute: temperature
+  min: 15
+  max: 28
+  step: 0.5
+  service: climate.set_temperature
+  service_data_key: temperature
+```
+
+### `rams-indicator-card`
+
+Basic:
+
+```yaml
+- type: custom:rams-indicator-card
+  entity: input_boolean.rams_stato
+```
+
+Full — read-only sensor (no tap-to-toggle), custom lit colour:
+
+```yaml
+- type: custom:rams-indicator-card
+  entity: binary_sensor.soggiorno_movimento
+  color: "#C6472C"
+  toggle: false
+```
+
+### `rams-rotary-select-card`
+
+Basic — options auto-detected from the `input_select`'s own `options`
+attribute:
+
+```yaml
+- type: custom:rams-rotary-select-card
+  entity: input_select.rams_modalita
+```
+
+Full — explicit `options` list (for dial spacing) plus a custom service
+call on tap instead of the default `input_select.select_next`:
+
+```yaml
+- type: custom:rams-rotary-select-card
+  entity: input_select.rams_modalita
+  options: ["UV", "0", "IR"]
+  service: script.turn_on
+  service_data:
+    entity_id: script.notifica_cambio_modalita
+```
+
+### `rams-lever-select-card`
+
+Basic:
+
+```yaml
+- type: custom:rams-lever-select-card
+  entity: input_select.rams_velocita
+```
+
+Full:
+
+```yaml
+- type: custom:rams-lever-select-card
+  entity: input_select.rams_velocita
+  options: ["16", "33", "45"]
+  service: script.turn_on
+  service_data:
+    entity_id: script.notifica_cambio_velocita
+```
+
+### `rams-slide-switch-card`
+
+Takes only `entity:` — always toggled via the generic `homeassistant.toggle`
+service, so there's no extended form to show; basic and full are the same:
+
+```yaml
+- type: custom:rams-slide-switch-card
+  entity: switch.presa_soggiorno
+```
+
+### `rams-action-button-card`
+
+Basic — round button running a script:
+
+```yaml
+- type: custom:rams-action-button-card
+  entity: script.rams_azione_1
+```
+
+Full — rectangular shape, activates a scene with an explicit service call
+and extra service data:
+
+```yaml
+- type: custom:rams-action-button-card
+  entity: scene.buonanotte
+  shape: rect
+  service: scene.turn_on
+  service_data:
+    transition: 2
+```
+
+### Composing cards
+
+Cards are standalone — arrange several side by side with a native
+`horizontal-stack`, anywhere in any dashboard:
 
 ```yaml
 - type: horizontal-stack
@@ -160,3 +295,5 @@ card-mod templates to dependency-free standalone custom cards):
 (This last message triggered splitting the theme into its own repository,
 after discovering HACS rejects adding one repository URL twice under two
 categories.)
+
+> add a basic and full example for each card in the readme

@@ -119,20 +119,157 @@ La manopola supporta il **trascinamento rotativo** (pointer events) e lo
 **step da tastiera** con le frecce quando è a fuoco; ogni card è
 utilizzabile da tastiera (Invio/Spazio).
 
-## Esempio d'uso
+## Esempi
 
-Ricollega la manopola alla luminosità di un dimmer reale — nessun
-template da modificare, basta puntarla sull'entità e indicare quale
-attributo leggere:
+Ogni card funziona con il solo `entity:` — "Base" qui sotto è il minimo
+che funziona. "Completo" usa tutte le chiavi opzionali della tabella
+sopra, incluso sovrascrivere la chiamata di servizio predefinita.
+
+### `rams-select-button-card`
+
+Base — un pulsante dell'array di 4 preset:
+
+```yaml
+- type: custom:rams-select-button-card
+  entity: input_select.rams_programma
+  option: "P1"
+```
+
+Completo — riadattato per scegliere la sorgente di un media player,
+confrontando con una stringa di stato diversa dall'etichetta del
+pulsante, chiamando un servizio non predefinito:
+
+```yaml
+- type: custom:rams-select-button-card
+  entity: media_player.soggiorno
+  option: "Chromecast"
+  active_state: "casting"
+  service: media_player.select_source
+  service_data:
+    source: "Chromecast"
+```
+
+### `rams-knob-card`
+
+Base — pilota direttamente un `input_number` (rileva automaticamente
+`min`/`max`):
 
 ```yaml
 - type: custom:rams-knob-card
-  entity: light.soggiorno
-  attribute: brightness   # legge 0–255, mostra/pilota come 0–100%
+  entity: input_number.rams_livello
 ```
 
-Componi quattro pulsanti preset per la modalità sonora di un media
-player, ovunque in qualsiasi dashboard:
+Completo — pilota la temperatura target di un climate, con tutte le
+chiavi di range/step/servizio impostate esplicitamente:
+
+```yaml
+- type: custom:rams-knob-card
+  entity: climate.soggiorno
+  attribute: temperature
+  min: 15
+  max: 28
+  step: 0.5
+  service: climate.set_temperature
+  service_data_key: temperature
+```
+
+### `rams-indicator-card`
+
+Base:
+
+```yaml
+- type: custom:rams-indicator-card
+  entity: input_boolean.rams_stato
+```
+
+Completo — sensore di sola lettura (nessun tocco per attivare/disattivare),
+colore acceso personalizzato:
+
+```yaml
+- type: custom:rams-indicator-card
+  entity: binary_sensor.soggiorno_movimento
+  color: "#C6472C"
+  toggle: false
+```
+
+### `rams-rotary-select-card`
+
+Base — opzioni auto-rilevate dall'attributo `options` dell'`input_select`:
+
+```yaml
+- type: custom:rams-rotary-select-card
+  entity: input_select.rams_modalita
+```
+
+Completo — lista `options` esplicita (per la spaziatura del quadrante)
+più una chiamata di servizio personalizzata al tocco invece del
+predefinito `input_select.select_next`:
+
+```yaml
+- type: custom:rams-rotary-select-card
+  entity: input_select.rams_modalita
+  options: ["UV", "0", "IR"]
+  service: script.turn_on
+  service_data:
+    entity_id: script.notifica_cambio_modalita
+```
+
+### `rams-lever-select-card`
+
+Base:
+
+```yaml
+- type: custom:rams-lever-select-card
+  entity: input_select.rams_velocita
+```
+
+Completo:
+
+```yaml
+- type: custom:rams-lever-select-card
+  entity: input_select.rams_velocita
+  options: ["16", "33", "45"]
+  service: script.turn_on
+  service_data:
+    entity_id: script.notifica_cambio_velocita
+```
+
+### `rams-slide-switch-card`
+
+Accetta solo `entity:` — sempre attivato tramite il servizio generico
+`homeassistant.toggle`, quindi non c'è una forma estesa da mostrare: base
+e completo coincidono:
+
+```yaml
+- type: custom:rams-slide-switch-card
+  entity: switch.presa_soggiorno
+```
+
+### `rams-action-button-card`
+
+Base — pulsante rotondo che esegue uno script:
+
+```yaml
+- type: custom:rams-action-button-card
+  entity: script.rams_azione_1
+```
+
+Completo — forma rettangolare, attiva una scena con chiamata di servizio
+esplicita e dati aggiuntivi:
+
+```yaml
+- type: custom:rams-action-button-card
+  entity: scene.buonanotte
+  shape: rect
+  service: scene.turn_on
+  service_data:
+    transition: 2
+```
+
+### Comporre le card
+
+Le card sono autonome — affiancane diverse con un `horizontal-stack`
+nativo, ovunque in qualsiasi dashboard:
 
 ```yaml
 - type: horizontal-stack
@@ -167,3 +304,5 @@ dipendenze):
 (Quest'ultimo messaggio ha portato a separare il tema nel proprio
 repository, dopo aver scoperto che HACS rifiuta di aggiungere lo stesso
 URL due volte con categorie diverse.)
+
+> add a basic and full example for each card in the readme
